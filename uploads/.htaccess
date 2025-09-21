@@ -1,0 +1,16 @@
+# Interdire l'exécution de fichiers PHP dans le dossier uploads
+<Files *.php>
+    Deny from all
+</Files>
+
+# Empêcher l'accès direct aux fichiers
+<FilesMatch "\.(php|php5|php7|phtml)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Autoriser l'accès seulement aux images
+<FilesMatch "\.(jpg|jpeg|png|gif)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
